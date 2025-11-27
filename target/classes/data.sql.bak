@@ -1,0 +1,38 @@
+-- Initial data for Bond Management System
+
+-- Insert departments
+INSERT INTO departments (name, code, created_at) VALUES
+('Human Resources', 'HR', CURRENT_TIMESTAMP),
+('Information Technology', 'IT', CURRENT_TIMESTAMP),
+('Finance', 'FIN', CURRENT_TIMESTAMP),
+('Operations', 'OPS', CURRENT_TIMESTAMP),
+('Legal', 'LEG', CURRENT_TIMESTAMP),
+('Marketing', 'MKT', CURRENT_TIMESTAMP);
+
+-- Insert default admin user (password: admin123)
+-- Password is BCrypt hashed
+INSERT INTO users (username, email, password, role, created_at, updated_at) VALUES
+('admin', 'admin@bondsystem.com', '$2a$10$vI8aWBnW3fID.ZQ4/zo1G.q1lRps.9cGLcZphG.BgG4KWjCvM0wDe', 'MANAGEMENT', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('hr_user', 'hr@bondsystem.com', '$2a$10$vI8aWBnW3fID.ZQ4/zo1G.q1lRps.9cGLcZphG.BgG4KWjCvM0wDe', 'HR', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('legal_user', 'legal@bondsystem.com', '$2a$10$vI8aWBnW3fID.ZQ4/zo1G.q1lRps.9cGLcZphG.BgG4KWjCvM0wDe', 'LEGAL', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- Insert sample employees
+INSERT INTO employees (employee_id, first_name, last_name, email, phone, department_id, position, join_date, status, created_at, updated_at) VALUES
+('EMP-12345', 'John', 'Doe', 'john.doe@company.com', '+250788123456', 2, 'Senior Developer', '2022-01-15', 'ACTIVE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('EMP-12346', 'Jane', 'Smith', 'jane.smith@company.com', '+250788123457', 1, 'HR Manager', '2021-06-10', 'ACTIVE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('EMP-12347', 'Robert', 'Brown', 'robert.brown@company.com', '+250788123458', 3, 'Financial Analyst', '2022-03-20', 'ACTIVE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('EMP-12348', 'Eleanor', 'Vance', 'eleanor.vance@company.com', '+250788123459', 6, 'UX Designer', '2023-01-15', 'ACTIVE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- Insert sample trainings
+INSERT INTO trainings (course_name, provider, cost, start_date, end_date, completion_date, created_at) VALUES
+('AWS Certified Solutions Architect', 'AWS Training', 5000.00, '2023-06-01', '2023-06-30', '2023-06-30', CURRENT_TIMESTAMP),
+('Advanced Project Management', 'PMI Institute', 8000.00, '2023-05-15', '2023-07-15', '2023-07-15', CURRENT_TIMESTAMP),
+('Financial Modeling & Analysis', 'CFA Institute', 12500.00, '2023-04-01', '2023-06-01', '2023-06-01', CURRENT_TIMESTAMP),
+('Advanced UX Prototyping', 'DesignLab Academy', 8000.00, '2023-01-15', '2022-12-20', '2022-12-20', CURRENT_TIMESTAMP);
+
+-- Insert sample bonds
+INSERT INTO bonds (employee_id, training_id, bond_value, start_date, end_date, duration_months, status, notes, created_by, created_at, updated_at) VALUES
+(1, 1, 5000.00, '2023-07-01', '2024-07-01', 12, 'ACTIVE', 'AWS certification bond', 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(2, 2, 8000.00, '2023-08-01', '2025-08-01', 24, 'ACTIVE', 'Project management certification', 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(3, 3, 12500.00, '2023-07-01', '2026-07-01', 36, 'ACTIVE', 'Financial analysis training bond', 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+(4, 4, 8000.00, '2023-01-15', '2025-01-15', 24, 'ACTIVE', 'UX Design training bond', 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
